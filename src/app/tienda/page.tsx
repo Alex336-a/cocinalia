@@ -144,9 +144,10 @@ export default function TiendaOficialPage() {
   }, []);
 
   const imagenesCatalogo = productos
-    .map((p) => p.imagen_url)
-    .filter((url): url is string => Boolean(url) && !urlsCarruselFallidas[url]);
-
+  .map((p) => p.imagen_url)
+  .filter((url): url is string => Boolean(url))
+  .filter((url) => !urlsCarruselFallidas[url]);
+  
   const imagenesCarrusel =
     imagenesCatalogo.length > 0 ? imagenesCatalogo : IMAGENES_RESPALDO_CARRUSEL;
 
